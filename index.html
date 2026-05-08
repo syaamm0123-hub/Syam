@@ -1,0 +1,197 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mabar Yuk!</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      background: linear-gradient(135deg, #0d47a1, #1976d2, #42a5f5);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      position:relative;
+    }
+
+    .container{
+      text-align:center;
+      background: rgba(255,255,255,0.1);
+      padding:40px;
+      border-radius:25px;
+      backdrop-filter: blur(10px);
+      box-shadow:0 10px 30px rgba(0,0,0,0.3);
+      width:90%;
+      max-width:500px;
+      z-index:2;
+    }
+
+    h1{
+      font-size:2.5rem;
+      margin-bottom:15px;
+      animation: glow 2s infinite alternate;
+    }
+
+    p{
+      font-size:1.2rem;
+      margin-bottom:30px;
+    }
+
+    .btn-container{
+      position:relative;
+      height:120px;
+    }
+
+    button{
+      padding:15px 30px;
+      border:none;
+      border-radius:15px;
+      font-size:1.1rem;
+      cursor:pointer;
+      transition:0.3s;
+      position:absolute;
+    }
+
+    #yesBtn{
+      background:#00e5ff;
+      color:#003c8f;
+      left:25%;
+    }
+
+    #yesBtn:hover{
+      transform:scale(1.1);
+      background:#84ffff;
+    }
+
+    #noBtn{
+      background:#1565c0;
+      color:white;
+      right:25%;
+    }
+
+    #message{
+      margin-top:25px;
+      font-size:1.4rem;
+      font-weight:bold;
+      color:#fff176;
+      min-height:40px;
+    }
+
+    /* Sticker bergerak */
+    .sticker{
+      position:absolute;
+      font-size:50px;
+      animation: float 6s linear infinite;
+      opacity:0.8;
+      z-index:1;
+    }
+
+    .s1{ left:10%; animation-duration:7s; }
+    .s2{ left:30%; animation-duration:10s; }
+    .s3{ left:50%; animation-duration:8s; }
+    .s4{ left:70%; animation-duration:11s; }
+    .s5{ left:90%; animation-duration:9s; }
+
+    @keyframes float{
+      0%{
+        transform: translateY(100vh) rotate(0deg);
+      }
+      100%{
+        transform: translateY(-120vh) rotate(360deg);
+      }
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 10px #90caf9;
+      }
+      to{
+        text-shadow:0 0 25px #ffffff;
+      }
+    }
+
+    .success{
+      animation: pop 0.5s ease;
+    }
+
+    @keyframes pop{
+      0%{
+        transform:scale(0.5);
+        opacity:0;
+      }
+      100%{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sticker bergerak -->
+  <div class="sticker s1">🎮</div>
+  <div class="sticker s2">🕹️</div>
+  <div class="sticker s3">🔥</div>
+  <div class="sticker s4">💙</div>
+  <div class="sticker s5">🎧</div>
+
+  <div class="container">
+    <h1>🎮 Mabar Yuk! 🎮</h1>
+    <p>Mau mabar bareng teman malam ini?</p>
+
+    <div class="btn-container">
+      <button id="yesBtn">Iya 😎</button>
+      <button id="noBtn">Tidak 🙃</button>
+    </div>
+
+    <div id="message"></div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+
+    // Saat klik tombol iya
+    yesBtn.addEventListener("click", () => {
+      message.innerHTML = "🔥 Mantap! Siapkan squad terbaikmu, kita push rank bareng! 🎮💙";
+      message.classList.add("success");
+
+      setTimeout(() => {
+        message.classList.remove("success");
+      }, 500);
+    });
+
+    // Tombol tidak kabur terus
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("click", moveButton);
+
+    function moveButton() {
+      const container = document.querySelector(".btn-container");
+
+      const maxX = container.clientWidth - noBtn.offsetWidth;
+      const maxY = container.clientHeight - noBtn.offsetHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+  </script>
+
+</body>
+</html>
+```
